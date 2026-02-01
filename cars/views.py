@@ -66,19 +66,6 @@ class ContactFormView(LoginRequiredMixin, DataMixin, FormView):
         return super().form_valid(form)
 
 
-def login(request):
-    return HttpResponse('Авторизация')
-
-def show_post(request, post_slug):
-    post = get_object_or_404(Car, slug=post_slug)
-    data = {
-        'menu': menu,
-        'post': post,
-        'cat_selected': 1
-    }
-
-    return render(request, 'cars/post.html', data)
-
 class ShowPost(DataMixin, DetailView):
     model = Car
     template_name = 'cars/post.html'
@@ -93,17 +80,6 @@ class ShowPost(DataMixin, DetailView):
         return get_object_or_404(Car.published, slug=self.kwargs[self.slug_url_kwarg])
 
 
-def show_category(request, cat_slug):
-    category = get_object_or_404(Category, slug=cat_slug)
-    posts = Car.published.filter(cat_id=category.pk).select_related('cat')
-    data = {
-        'title': f'Рубрика: {category.name}',
-        'menu': menu,
-        'posts': posts,
-        'cat_selected': category.pk,
-    }
-    return render(request, 'cars/index.html', data)
-
 class CarCategory(DataMixin, ListView):
     template_name = 'cars/index.html'
     context_object_name = 'posts'
@@ -117,17 +93,6 @@ class CarCategory(DataMixin, ListView):
     def get_queryset(self):
         return Car.published.filter(cat__slug=self.kwargs['cat_slug']).select_related('cat')
 
-
-def show_tag_postlist(request, tag_slug):
-    tag = get_object_or_404(TagPost, slug=tag_slug)
-    posts = tag.tags.filter(is_published=Car.Status.PUBLISHED).select_related('cat')
-    data = {
-        'title': f'Тег: {tag.tag}',
-        'menu': menu,
-        'posts': posts,
-        'cat_selected': None,
-    }
-    return render(request, 'cars/index.html', data)
 
 class TagPostList(DataMixin, ListView):
     template_name = 'cars/index.html'

@@ -33,6 +33,7 @@ html, body {
 .logo-area {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .logo {
@@ -56,12 +57,19 @@ html, body {
     -webkit-text-fill-color: transparent;
 }
 
+/* Главное меню - перемещено влево */
+.main-nav {
+    margin-left: 50px;
+    flex-grow: 1;
+}
+
 .main-nav ul.mainmenu {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     gap: 30px;
+    justify-content: flex-start;
 }
 
 .main-nav ul.mainmenu li {
@@ -84,9 +92,12 @@ html, body {
     text-decoration: none;
 }
 
+/* User area - кнопка выхода в правом верхнем углу */
 .user-area {
     display: flex;
     align-items: center;
+    margin-left: auto;
+    gap: 20px;
 }
 
 .user-info {
@@ -99,6 +110,26 @@ html, body {
 .user-info i {
     font-size: 22px;
     color: #74c0fc;
+}
+
+.user-info a.fas.fa-user-circle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 18px;
+}
+
+.user-info a.fas.fa-user-circle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    color: white;
 }
 
 .user-info .username {
@@ -269,11 +300,11 @@ html, body {
     box-shadow: 0 2px 8px rgba(30, 60, 114, 0.1) !important;
 }
 
-/* Стили для тегов */
+/* Улучшенные стили для тегов */
 .tags-wrapper ul.tags-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -285,23 +316,32 @@ html, body {
 }
 
 .tags-wrapper ul.tags-list li a {
-    display: inline-block;
-    padding: 6px 12px;
-    background: #f1f3f5;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
     color: #495057;
     text-decoration: none;
-    border-radius: 20px;
-    font-size: 13px;
-    border: 1px solid #e9ecef;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 2px solid transparent;
     transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .tags-wrapper ul.tags-list li a:hover {
-    background: #4dabf7;
+    background: linear-gradient(135deg, #4dabf7 0%, #339af0 100%);
     color: white;
     border-color: #4dabf7;
     text-decoration: none;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(77, 171, 247, 0.3);
+}
+
+.tags-wrapper ul.tags-list li a:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(77, 171, 247, 0.2);
 }
 
 .sidebar-footer {
@@ -362,34 +402,62 @@ img.img-article-left.thumb {
     height: auto;
 }
 
+/* Улучшенная кнопка "Читать статью" */
 p.link-read-post {
     text-align: right;
     margin-top: 20px;
 }
+
 p.link-read-post a {
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #4dabf7 0%, #339af0 100%);
     color: white;
     text-decoration: none;
-    border-radius: 6px;
-    display: inline-block;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
     transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(77, 171, 247, 0.3);
+    border: 2px solid transparent;
 }
+
 p.link-read-post a:hover {
+    background: linear-gradient(135deg, #339af0 0%, #228be6 100%);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(30, 60, 114, 0.2);
+    box-shadow: 0 6px 20px rgba(77, 171, 247, 0.4);
+    border-color: #1c7ed6;
+}
+
+p.link-read-post a:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(77, 171, 247, 0.3);
+}
+
+/* Добавляем иконку стрелки к кнопке "Читать статью" если есть Font Awesome */
+p.link-read-post a::after {
+    content: '→';
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+p.link-read-post a:hover::after {
+    transform: translateX(4px);
 }
 
 div.article-panel {
     background: #f8f9fa;
-    padding: 15px 20px;
+    padding: 10px 15px;
     border-radius: 8px;
     margin-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
+    display: inline-flex;
+    gap: 20px;
     align-items: center;
     color: #495057;
     border-left: 4px solid #4dabf7;
+    font-size: 14px;
 }
 
 ul.list-articles {
@@ -441,7 +509,7 @@ ul.breadcrumbs li.last:after {
     content: "";
 }
 
-/* Пагинация */
+/* Исправленная пагинация - кликабельна вся область */
 .list-pages {
     text-align: center;
     margin: 40px 0 20px 0;
@@ -456,14 +524,16 @@ ul.breadcrumbs li.last:after {
     gap: 10px;
 }
 
+.list-pages li {
+    margin: 0;
+    padding: 0;
+}
+
 .list-pages a {
     color: #495057;
     font-size: 16px;
     text-decoration: none;
     transition: all 0.3s ease;
-}
-
-.list-pages .page-num, .page-num-selected {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -474,17 +544,36 @@ ul.breadcrumbs li.last:after {
     font-weight: 500;
 }
 
-.list-pages .page-num:hover {
+.list-pages a:hover {
     border-color: #4dabf7;
     color: #1e3c72;
+    background: #f8f9fa;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.list-pages .page-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    font-weight: 500;
+}
+
 .list-pages .page-num-selected {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
     background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
     color: white;
     border: none;
+    border-radius: 8px;
+    font-weight: 500;
 }
 
 /* Формы */
@@ -561,6 +650,12 @@ ul.breadcrumbs li.last:after {
         padding: 15px;
     }
 
+    .main-nav {
+        margin-left: 0;
+        width: 100%;
+        order: 3;
+    }
+
     .main-nav ul.mainmenu {
         flex-wrap: wrap;
         gap: 10px;
@@ -583,5 +678,11 @@ ul.breadcrumbs li.last:after {
     .categories-list-wrapper .list-group.list-group-horizontal .list-group-item {
         padding: 10px 12px !important;
         font-size: 14px !important;
+    }
+
+    /* Теги на мобильных */
+    .tags-wrapper ul.tags-list li a {
+        padding: 6px 12px;
+        font-size: 13px;
     }
 }
